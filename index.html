@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberVibe | AI &amp; Security Portfolio</title>
+    <!-- Single favicon (duplicate data-URI favicon removed) -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- Google Fonts loaded via <link> only (duplicate @import removed from style.css) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Loading Screen -->
+    <div class="loader" id="loader" role="status" aria-label="Loading">
+        <div class="loader-content">
+            <div class="cyber-spinner"></div>
+            <p>INITIALIZING NEURAL LINK...</p>
+        </div>
+    </div>
+
+    <!-- Custom Cursor (hidden on touch devices via JS) -->
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-follower" aria-hidden="true"></div>
+
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrixCanvas" aria-hidden="true"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <span class="logo-icon" aria-hidden="true">◈</span>
+                <span class="logo-text">CyberVibe</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#articles">Articles</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#certifications">Certs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">
+                    <i class="fas fa-volume-mute"></i>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="greeting">// Welcome to my digital realm</p>
+                <h1 class="glitch" data-text="CyberVibe">CyberVibe</h1>
+                <h2 class="typing-text">
+                    <span class="typed"></span>
+                    <span class="cursor-blink" aria-hidden="true">|</span>
+                </h2>
+                <p class="hero-desc">AI Developer • Cybersecurity Enthusiast • Bug Bounty Hunter</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>View Work</span>
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <span>Contact Me</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number" data-target="50">0</span>
+                        <span class="stat-label">Projects</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="30">0</span>
+                        <span class="stat-label">Certifications</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-target="100">0</span>
+                        <span class="stat-label">Bounties</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="profile-container">
+                    <div class="profile-ring" aria-hidden="true"></div>
+                    <div class="profile-ring-2" aria-hidden="true"></div>
+                    <div class="holo-card">
+                        <div class="holo-content">
+                            <div class="holo-avatar">
+                                <i class="fas fa-robot" aria-hidden="true"></i>
+                            </div>
+                            <div class="holo-glow" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-badges" aria-hidden="true">
+                    <div class="floating-badge b1"><i class="fas fa-brain"></i></div>
+                    <div class="floating-badge b2"><i class="fas fa-shield-alt"></i></div>
+                    <div class="floating-badge b3"><i class="fas fa-bug"></i></div>
+                    <div class="floating-badge b4"><i class="fas fa-network-wired"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" aria-hidden="true">
+            <span>Scroll Down</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- 3D Scene Container -->
+    <div id="threeScene" class="three-scene" aria-hidden="true"></div>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">01</span>
+                About Me
+            </h2>
+            <div class="about-grid">
+                <div class="about-cards">
+                    <div class="about-card">
+                        <div class="card-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+                        <h3>AI/ML</h3>
+                        <p>Building intelligent systems with neural networks &amp; LLMs</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
+                        <h3>Security</h3>
+                        <p>Pentesting, vulnerability assessment &amp; secure coding</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon"><i class="fas fa-bug" aria-hidden="true"></i></div>
+                        <h3>Bug Bounty</h3>
+                        <p>Hunting vulnerabilities on HackerOne &amp; Bugcrowd</p>
+                    </div>
+                </div>
+                <div class="about-code">
+                    <div class="code-header">
+                        <span class="code-dot red"></span>
+                        <span class="code-dot yellow"></span>
+                        <span class="code-dot green"></span>
+                        <span class="code-title">about.js</span>
+                    </div>
+                    <pre class="code-block"><code><span class="keyword">const</span> developer = {
+  name: <span class="string">"CyberVibe"</span>,
+  role: [<span class="string">"AI Developer"</span>, <span class="string">"Security Analyst"</span>],
+  passion: <span class="string">"Building the future securely"</span>,
+  skills: [<span class="string">"Python"</span>, <span class="string">"React"</span>, <span class="string">"Rust"</span>],
+  tools: [<span class="string">"Burp Suite"</span>, <span class="string">"Metasploit"</span>, <span class="string">"Wireshark"</span>],
+  <span class="function">hack</span>: () =&gt; <span class="string">"Breaking to secure"</span>
+};</code></pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">02</span>
+                Skills
+            </h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3><i class="fas fa-code" aria-hidden="true"></i> Programming</h3>
+                    <div class="skill-bars">
+                        <div class="skill-bar" data-percentage="95">
+                            <div class="skill-info"><span>Python</span><span>95%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                        <div class="skill-bar" data-percentage="90">
+                            <div class="skill-info"><span>JavaScript</span><span>90%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                        <div class="skill-bar" data-percentage="85">
+                            <div class="skill-info"><span>Rust</span><span>85%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                        <div class="skill-bar" data-percentage="80">
+                            <div class="skill-info"><span>Go</span><span>80%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-shield-alt" aria-hidden="true"></i> Cybersecurity</h3>
+                    <div class="skill-bars">
+                        <div class="skill-bar" data-percentage="92">
+                            <div class="skill-info"><span>Penetration Testing</span><span>92%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                        <div class="skill-bar" data-percentage="88">
+                            <div class="skill-info"><span>Network Security</span><span>88%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                        <div class="skill-bar" data-percentage="85">
+                            <div class="skill-info"><span>Reverse Engineering</span><span>85%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                        <div class="skill-bar" data-percentage="90">
+                            <div class="skill-info"><span>Bug Bounty</span><span>90%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3><i class="fas fa-brain" aria-hidden="true"></i> AI/ML</h3>
+                    <div class="skill-bars">
+                        <div class="skill-bar" data-percentage="88">
+                            <div class="skill-info"><span>TensorFlow</span><span>88%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                        <div class="skill-bar" data-percentage="85">
+                            <div class="skill-info"><span>PyTorch</span><span>85%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                        <div class="skill-bar" data-percentage="82">
+                            <div class="skill-info"><span>LLM Fine-tuning</span><span>82%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                        <div class="skill-bar" data-percentage="80">
+                            <div class="skill-info"><span>Computer Vision</span><span>80%</span></div>
+                            <div class="bar-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-tags">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Next.js</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">Kubernetes</span>
+                <span class="tech-tag">AWS</span>
+                <span class="tech-tag">GCP</span>
+                <span class="tech-tag">GraphQL</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">Redis</span>
+                <span class="tech-tag">Linux</span>
+                <span class="tech-tag">Burp Suite</span>
+                <span class="tech-tag">Wireshark</span>
+                <span class="tech-tag">Nmap</span>
+                <span class="tech-tag">SQLMap</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">03</span>
+                Experience
+            </h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2024 - Present</span>
+                        <h3>Senior Security Researcher</h3>
+                        <h4>CyberTech Inc.</h4>
+                        <p>Leading red team operations, vulnerability research, and security architecture reviews for Fortune 500 clients.</p>
+                        <div class="timeline-tags">
+                            <span>Penetration Testing</span>
+                            <span>Red Team</span>
+                            <span>Threat Hunting</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2022 - 2024</span>
+                        <h3>AI/ML Engineer</h3>
+                        <h4>NeuralNet Labs</h4>
+                        <p>Developed production ML models, fine-tuned LLMs, and built AI-powered security monitoring systems.</p>
+                        <div class="timeline-tags">
+                            <span>Machine Learning</span>
+                            <span>LLMs</span>
+                            <span>Python</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2021 - 2022</span>
+                        <h3>Bug Bounty Hunter</h3>
+                        <h4>Freelance</h4>
+                        <p>Discovered and responsibly disclosed 100+ vulnerabilities across platforms like HackerOne, Bugcrowd, and private programs.</p>
+                        <div class="timeline-tags">
+                            <span>Web Security</span>
+                            <span>Mobile Security</span>
+                            <span>API Testing</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2020 - 2021</span>
+                        <h3>Full Stack Developer</h3>
+                        <h4>WebAgency</h4>
+                        <p>Built modern web applications using React, Node.js, and cloud technologies for various clients.</p>
+                        <div class="timeline-tags">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>AWS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">04</span>
+                Projects
+            </h2>
+            <div class="project-filters" role="group" aria-label="Filter projects">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="ai">AI/ML</button>
+                <button class="filter-btn" data-filter="security">Security</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card" data-category="ai">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="https://github.com/Devid345/cyber-vibe" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
+                                <a href="https://cybervibe.work.gd/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <i class="fas fa-brain project-icon" aria-hidden="true"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>NeuralNet Scanner</h3>
+                        <p>AI-powered network vulnerability scanner using deep learning for threat detection</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>TensorFlow</span>
+                            <span>Network Security</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="security">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="https://github.com/Devid345/cyber-vibe" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
+                                <a href="https://cybervibe.work.gd/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <i class="fas fa-shield-alt project-icon" aria-hidden="true"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>PenTest Toolkit</h3>
+                        <p>All-in-one penetration testing framework with automated exploit scripts</p>
+                        <div class="project-tags">
+                            <span>Rust</span>
+                            <span>Python</span>
+                            <span>Metasploit</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="ai">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="https://github.com/Devid345/cyber-vibe" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
+                                <a href="https://cybervibe.work.gd/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <i class="fas fa-robot project-icon" aria-hidden="true"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>ChatBot Elite</h3>
+                        <p>Custom LLM fine-tuned for cybersecurity knowledge with RAG implementation</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>LangChain</span>
+                            <span>OpenAI API</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="web">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="https://github.com/Devid345/cyber-vibe" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
+                                <a href="https://cybervibe.work.gd/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <i class="fas fa-code project-icon" aria-hidden="true"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>SecureAuth Portal</h3>
+                        <p>Zero-trust authentication system with biometric and MFA support</p>
+                        <div class="project-tags">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>JWT</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="security">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="https://github.com/Devid345/cyber-vibe" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
+                                <a href="https://cybervibe.work.gd/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <i class="fas fa-bug project-icon" aria-hidden="true"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>BugHunter Pro</h3>
+                        <p>Automated vulnerability scanner for web applications with reporting</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Burp Suite API</span>
+                            <span>Flask</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="ai">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="https://github.com/Devid345/cyber-vibe" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub"><i class="fab fa-github"></i></a>
+                                <a href="https://cybervibe.work.gd/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Live demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <i class="fas fa-eye project-icon" aria-hidden="true"></i>
+                    </div>
+                    <div class="project-info">
+                        <h3>VisionAI Security</h3>
+                        <p>Real-time object detection system for physical security surveillance</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>YOLO</span>
+                            <span>OpenCV</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Section -->
+    <section id="articles" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">05</span>
+                Articles &amp; Research
+            </h2>
+            <div class="articles-grid">
+                <article class="article-card" data-article="waf-bypass">
+                    <div class="article-image">
+                        <div class="article-category">Security</div>
+                        <i class="fas fa-bug" aria-hidden="true"></i>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-date">Jan 2025</span>
+                        <h3>Bypassing Modern WAFs: A Practical Guide</h3>
+                        <p>Exploring advanced techniques to circumvent Web Application Firewalls using novel attack vectors.</p>
+                        <button class="article-link" onclick="openArticle('waf-bypass')">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                </article>
+                <article class="article-card" data-article="idor">
+                    <div class="article-image">
+                        <div class="article-category">Bug Bounty</div>
+                        <i class="fas fa-money-bill-wave" aria-hidden="true"></i>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-date">Dec 2024</span>
+                        <h3>How I Earned $10K from IDOR Vulnerabilities</h3>
+                        <p>A detailed walkthrough of finding and exploiting Insecure Direct Object Reference bugs.</p>
+                        <button class="article-link" onclick="openArticle('idor')">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                </article>
+                <article class="article-card" data-article="adversarial">
+                    <div class="article-image">
+                        <div class="article-category">AI/ML</div>
+                        <i class="fas fa-brain" aria-hidden="true"></i>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-date">Nov 2024</span>
+                        <h3>Adversarial Attacks on Neural Networks</h3>
+                        <p>Understanding how malicious inputs can trick AI models into misclassification.</p>
+                        <button class="article-link" onclick="openArticle('adversarial')">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                </article>
+                <article class="article-card" data-article="zeroday">
+                    <div class="article-image">
+                        <div class="article-category">Security</div>
+                        <i class="fas fa-lock" aria-hidden="true"></i>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-date">Oct 2024</span>
+                        <h3>Zero-Day Exploitation in Real-World Scenarios</h3>
+                        <p>Case studies of critical zero-day vulnerabilities discovered in the wild.</p>
+                        <button class="article-link" onclick="openArticle('zeroday')">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                </article>
+                <article class="article-card" data-article="recon">
+                    <div class="article-image">
+                        <div class="article-category">Bug Bounty</div>
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-date">Sep 2024</span>
+                        <h3>Mastering Reconnaissance for Bug Bounty</h3>
+                        <p>Comprehensive guide to subdomain enumeration, asset discovery, and recon automation.</p>
+                        <button class="article-link" onclick="openArticle('recon')">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                </article>
+                <article class="article-card" data-article="llm-security">
+                    <div class="article-image">
+                        <div class="article-category">AI/ML</div>
+                        <i class="fas fa-network-wired" aria-hidden="true"></i>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-date">Aug 2024</span>
+                        <h3>Building LLM-Powered Security Tools</h3>
+                        <p>Creating AI-driven vulnerability analysis and penetration testing assistants.</p>
+                        <button class="article-link" onclick="openArticle('llm-security')">Read More <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Modal -->
+    <div class="article-modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeArticle()" aria-label="Close article">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Content loaded via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievements Game Section -->
+    <!--
+        IMPORTANT: Each .challenge-card MUST have:
+          - data-id="N"   (used by JS to identify the card)
+          - data-xp="N"   (used by JS to award XP)
+          - data-unlocked="false" (toggled to "true" on claim)
+        The .claim-btn must NOT have onclick= attributes; events are handled
+        via event delegation in initAchievements().
+    -->
+    <section id="achievements" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">06</span>
+                Achievement Challenge
+            </h2>
+            <div class="achievements-game">
+                <div class="game-info">
+                    <h3>Unlock Achievements!</h3>
+                    <p>Complete challenges to earn badges and level up your cyber skills.</p>
+                    <div class="level-display">
+                        <span>Level: <strong id="playerLevel">1</strong></span>
+                        <span>XP: <strong id="playerXP">0</strong>/1000</span>
+                    </div>
+                    <div class="xp-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                        <div class="xp-fill" id="xpFill"></div>
+                    </div>
+                </div>
+                <div class="challenges-grid">
+                    <div class="challenge-card" id="challenge1" data-id="1" data-xp="100" data-unlocked="false">
+                        <div class="challenge-icon"><i class="fas fa-bug" aria-hidden="true"></i></div>
+                        <h4>Bug Hunter</h4>
+                        <p>Find 5 vulnerabilities in a day</p>
+                        <button class="claim-btn" type="button">Start</button>
+                    </div>
+                    <div class="challenge-card" id="challenge2" data-id="2" data-xp="150" data-unlocked="false">
+                        <div class="challenge-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
+                        <h4>Coder</h4>
+                        <p>Write 500 lines of code</p>
+                        <button class="claim-btn" type="button">Start</button>
+                    </div>
+                    <div class="challenge-card" id="challenge3" data-id="3" data-xp="200" data-unlocked="false">
+                        <div class="challenge-icon"><i class="fas fa-lock-open" aria-hidden="true"></i></div>
+                        <h4>Breaker</h4>
+                        <p>Complete a CTF challenge</p>
+                        <button class="claim-btn" type="button">Start</button>
+                    </div>
+                    <div class="challenge-card" id="challenge4" data-id="4" data-xp="250" data-unlocked="false">
+                        <div class="challenge-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+                        <h4>Neural Net</h4>
+                        <p>Train a model from scratch</p>
+                        <button class="claim-btn" type="button">Start</button>
+                    </div>
+                    <div class="challenge-card" id="challenge5" data-id="5" data-xp="300" data-unlocked="false">
+                        <div class="challenge-icon"><i class="fas fa-trophy" aria-hidden="true"></i></div>
+                        <h4>Elite</h4>
+                        <p>Earn $5000 in bounties</p>
+                        <button class="claim-btn" type="button">Start</button>
+                    </div>
+                    <div class="challenge-card" id="challenge6" data-id="6" data-xp="500" data-unlocked="false">
+                        <div class="challenge-icon"><i class="fas fa-crown" aria-hidden="true"></i></div>
+                        <h4>Legend</h4>
+                        <p>Become #1 on leaderboard</p>
+                        <button class="claim-btn" type="button">Start</button>
+                    </div>
+                </div>
+                <div class="badges-display">
+                    <h4>Unlocked Badges</h4>
+                    <div class="badges-container" id="badgesContainer">
+                        <div class="badge locked"><i class="fas fa-lock" aria-hidden="true"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">07</span>
+                Certifications
+            </h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-badge">OSCP</div>
+                    <div class="cert-content">
+                        <h3>Offensive Security Certified Professional</h3>
+                        <p>Offensive Security</p>
+                        <span class="cert-date">2024</span>
+                    </div>
+                    <div class="cert-glow" aria-hidden="true"></div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">CEH</div>
+                    <div class="cert-content">
+                        <h3>Certified Ethical Hacker</h3>
+                        <p>EC-Council</p>
+                        <span class="cert-date">2024</span>
+                    </div>
+                    <div class="cert-glow" aria-hidden="true"></div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">AWS ML</div>
+                    <div class="cert-content">
+                        <h3>AWS Machine Learning Specialty</h3>
+                        <p>Amazon Web Services</p>
+                        <span class="cert-date">2023</span>
+                    </div>
+                    <div class="cert-glow" aria-hidden="true"></div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">PNPT</div>
+                    <div class="cert-content">
+                        <h3>Certified Red Team Professional</h3>
+                        <p>TCM Security</p>
+                        <span class="cert-date">2023</span>
+                    </div>
+                    <div class="cert-glow" aria-hidden="true"></div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">eJPT</div>
+                    <div class="cert-content">
+                        <h3>eJPT - Junior Penetration Tester</h3>
+                        <p>eLearnSecurity</p>
+                        <span class="cert-date">2023</span>
+                    </div>
+                    <div class="cert-glow" aria-hidden="true"></div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">AZ-900</div>
+                    <div class="cert-content">
+                        <h3>Azure Fundamentals</h3>
+                        <p>Microsoft</p>
+                        <span class="cert-date">2022</span>
+                    </div>
+                    <div class="cert-glow" aria-hidden="true"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terminal Section -->
+    <section id="terminal" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">08</span>
+                Terminal
+            </h2>
+            <div class="terminal-window" role="region" aria-label="Interactive terminal">
+                <div class="terminal-header" aria-hidden="true">
+                    <span class="terminal-dot red"></span>
+                    <span class="terminal-dot yellow"></span>
+                    <span class="terminal-dot green"></span>
+                    <span class="terminal-title">cybervibe@portfolio:~/</span>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span> Welcome to CyberVibe Terminal v1.0</span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="terminal-prompt">$</span>
+                        <span> Type 'help' to see available commands</span>
+                    </div>
+                    <div id="terminalOutput" aria-live="polite"></div>
+                    <div class="terminal-input-line">
+                        <span class="terminal-prompt">$</span>
+                        <label for="terminalInput" class="sr-only">Terminal input</label>
+                        <input type="text" id="terminalInput" placeholder="Enter command..." autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">
+                <span class="title-number">09</span>
+                Contact
+            </h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Let's Connect</h3>
+                    <p>Ready to collaborate on your next project or discuss cybersecurity opportunities?</p>
+                    <div class="contact-links">
+                        <a href="https://github.com/Devid345/cyber-vibe" class="contact-link" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <i class="fab fa-twitter" aria-hidden="true"></i>
+                            <span>Twitter</span>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <i class="fab fa-linkedin" aria-hidden="true"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <i class="fab fa-hackerone" aria-hidden="true"></i>
+                            <span>HackerOne</span>
+                        </a>
+                        <a href="#" class="contact-link">
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <span>Email</span>
+                        </a>
+                    </div>
+                </div>
+                <!-- NOTE: This form is a portfolio demo. No messages are sent.
+                     To enable real submissions, integrate Formspree, EmailJS, or Netlify Forms. -->
+                <form class="contact-form" id="contactForm" autocomplete="on" novalidate>
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" required autocomplete="name" placeholder=" ">
+                        <label for="name">Your Name</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" required autocomplete="email" placeholder=" ">
+                        <label for="email">Email Address</label>
+                    </div>
+                    <div class="form-group">
+                        <select id="subject" name="subject" required autocomplete="off">
+                            <option value="">Select Subject</option>
+                            <option value="project">Project Inquiry</option>
+                            <option value="security">Security Report</option>
+                            <option value="collaboration">Collaboration</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="5" required autocomplete="off" placeholder=" "></textarea>
+                        <label for="message">Your Message</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon" aria-hidden="true">◈</span>
+                    <span>CyberVibe</span>
+                </div>
+                <p>Building the future, one line of code at a time.</p>
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="#home">Home</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#articles">Articles</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <div class="footer-social">
+                    <a href="https://github.com/Devid345/cyber-vibe" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                </div>
+                <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+                    <i class="fas fa-arrow-up" aria-hidden="true"></i>
+                </button>
+                <p class="copyright">© 2026 CyberVibe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Three.js (loaded before script.js so THREE global is available) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
